@@ -12,29 +12,172 @@
 .example input{margin:0 6px 0 0;vertical-align:middle;width:17px;height:17px}
 #outcome{border-top:1px solid var(--border);margin-top:8px;padding-top:12px;font-weight:500}
 @media(max-width:620px){header,nav{flex-wrap:wrap}header{gap:12px}.thumb{text-align:center;padding:4px}}
+
+#harness{--accent:#83dbc6;--tint:#122c28;font-size:16px;line-height:1.72}
+html[data-theme=light] #harness{--accent:#086457;--tint:#e3f5ef}
+#harness section{padding:38px 0}
+#harness h2{font-size:clamp(23px,4vw,30px);font-weight:550;line-height:1.2}
+#harness h3{font-size:19px;margin:22px 0 4px}
+#harness p{max-width:70ch}
+#harness .part,.visual small,.summary,.legend,.edge{font:13px/1.5 ui-monospace,monospace;color:var(--muted)}
+#harness .part{color:var(--accent);margin-bottom:10px}
+.summary,.metrics{display:flex;gap:8px;flex-wrap:wrap}
+.summary{justify-content:space-between;margin:14px 0 24px}
+#harness details{background:var(--tile);border-radius:10px;padding:15px}
+#harness summary{cursor:pointer;font-weight:550}
+.visual{margin:25px 0;padding:clamp(14px,3vw,26px);border:1px solid var(--border);border-radius:14px;background:var(--tile)}
+.visual figcaption{font-size:17px;font-weight:600;margin-bottom:16px}
+.visual small{display:block;margin-top:18px;font:13px/1.6 system-ui}
+.timeline,.fork,.chartrow{display:grid;align-items:center;gap:10px}
+.timeline{grid-template-columns:auto 1fr 1fr;font-size:14px}
+.timeline strong,.node{border:1px solid var(--border);background:var(--bg);padding:13px;border-radius:8px;font-size:15px}
+.timeline strong,.accent{background:var(--tint);color:var(--accent)}
+.timeline strong{font-size:13px}
+.fork{grid-template-columns:1fr 1fr;align-items:stretch}
+.node,.edge{text-align:center}
+.node span{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+.optional{border-style:dashed}
+.edge{margin:10px auto}
+.metrics{margin:12px 0 22px}
+.metrics button{background:var(--bg);color:var(--fg);border-radius:8px;border:1px solid var(--border);font:inherit;font-size:14px;min-height:44px;padding:6px 12px}
+.metrics button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--tint)}
+.chartrow{grid-template-columns:5em 1fr 6em;font:14px/2.4 ui-monospace,monospace}
+.chartrow i{background:var(--muted);height:14px;border-radius:3px}
+.chartrow:last-of-type i{background:var(--accent)}
+.chartrow span:last-child{text-align:right}
+#bars p{font-size:14px;margin:12px 0 0}
+@media(max-width:620px){.detail{padding-inline:16px}.timeline{font-size:12px;gap:5px}.timeline strong,.node{padding:8px}.timeline strong{font-size:11px}.node span,.metrics button{font-size:13px}.metrics button{padding:5px 8px}.chartrow{font-size:12px;gap:5px}.node{font-size:14px}.node span{font-size:12px}.fork{gap:6px}.edge{font-size:12px}}
 </style></head><body><header><a href="#home">Oded Goldberg</a><nav><a href="#home">Home</a><a href="#projects">Projects</a><a href="#posts">Posts</a><a href="mailto:odedgol@gmail.com">Contact</a><button id="theme" aria-label="Toggle light or dark mode">☼</button></nav></header><main id="home"><div class="intro"><div><div class="eyebrow">Hi, I'm</div><h1>Oded Goldberg</h1><div class="role">Senior Software Engineer<br>Applied AI &amp; Backend Systems</div><p>I'm an engineer who enjoys figuring out how complex systems work — and turning that understanding into practical solutions.</p><p>Over 13 years at eBay, I helped build and operate large-scale distributed systems handling millions of products. Today, I'm exploring how to make intelligent software more reliable, measurable, and useful.</p><p>I'm looking for my next engineering challenge — where curiosity, deep technical thinking, and real-world impact come together.</p><div class="social"><a href="https://github.com/odedgol">GitHub ↗</a><a href="https://www.linkedin.com/in/odedgoldberg/">LinkedIn ↗</a><a href="mailto:odedgol@gmail.com">Email ↗</a></div></div><img class="portrait" src="https://avatars.githubusercontent.com/u/4025649?v=4" alt="Oded Goldberg portrait"></div>
-<section id="projects"><div class="section-title"><h2>Featured Projects</h2><span>Two selected projects</span></div><a class="project" href="#agent-harness"><div class="thumb" aria-hidden="true">Draft → Release</div><div><strong>Agent Harness</strong><p class="question">How do you know an AI agent is ready to ship?</p><p class="desc">I built a runtime and a visual studio for defining agents, connecting tools, and testing changes against the last release.</p><div class="stack">Python · PostgreSQL · Redis · MCP · React</div></div><span>→</span></a><a class="project" href="#production-intelligence"><div class="thumb">Signals → Insight</div><div><strong>Agentic Production Intelligence</strong><p class="question">What if production systems could help us understand why they fail?</p><p class="desc">An AI investigation system designed to connect production signals, explore potential root causes, and recommend actionable next steps.</p><div class="stack">Agents · Observability · Distributed Systems · Python</div></div><span>→</span></a></section>
+<section id="projects"><div class="section-title"><h2>Featured Projects</h2><span>Two selected projects</span></div><a class="project" href="#agent-harness"><div class="thumb" aria-hidden="true">Draft → Release</div><div><strong>Agent Harness</strong><p class="question">How do you know an AI agent is ready to ship?</p><p class="desc">How I designed a crash-recoverable runtime, found a model gateway bottleneck, and built a studio for testing agent behavior.</p><div class="stack">Python · PostgreSQL · Redis · MCP · React</div></div><span>→</span></a><a class="project" href="#production-intelligence"><div class="thumb">Signals → Insight</div><div><strong>Agentic Production Intelligence</strong><p class="question">What if production systems could help us understand why they fail?</p><p class="desc">An AI investigation system designed to connect production signals, explore potential root causes, and recommend actionable next steps.</p><div class="stack">Agents · Observability · Distributed Systems · Python</div></div><span>→</span></a></section>
 <section><div class="section-title"><h2>Technologies</h2></div><div class="chips"><span>Python</span><span>Java</span><span>Spring Boot</span><span>Kafka</span><span>OpenSearch</span><span>AWS</span><span>LangGraph</span><span>RAG</span><span>MCP</span><span>Docker</span><span>React</span><span>Observability</span></div></section><section id="posts"><div class="section-title"><h2>Posts</h2><span>Ideas for future writing</span></div><div class="post"><time>Draft idea</time><span>Why I care about AI evaluation</span><span>↗</span></div><div class="post"><time>Draft idea</time><span>Building agents that engineers can trust</span><span>↗</span></div><div class="post"><time>Draft idea</time><span>What large-scale backend engineering taught me</span><span>↗</span></div></section></main><main id="detail" class="detail"><a class="back" href="#home">← Back to home</a><div id="subtitle" class="eyebrow" hidden>AI Agent Runtime &amp; Studio</div><h1 id="detail-title"></h1><p id="detail-text"></p><article id="harness" hidden>
-<section><h2>When a correct answer fails a test</h2>
-<p>While testing a calculator agent, I saw a failed run with the same number in both columns. The expected answer was 2. The agent answered 2. What was the test actually measuring?</p>
+<div class="summary"><span>Independent engineering project</span><span>Runtime · Evaluation · Studio</span></div>
+<section>
+<h2>One question, two engineering problems</h2>
+<p>Imagine an on-call engineer asking an agent, “What changed before checkout errors spiked?” The agent starts reading deployment records. The engineer follows up with “Which region was affected?” Then the worker running the first request crashes.</p>
+<p>Two things have to go right. The second question needs the first answer for context. And once the agent responds, the engineer needs to know whether it actually checked the deployment records.</p>
+<p>I built Agent Harness to tackle both problems. It gives developers a shared runtime for long-running tasks and gives the people configuring agents a way to test what those agents do before releasing a change.</p>
+</section>
+<section>
+<div class="part">01 / Design</div>
+<h2>Where should the work live?</h2>
+<p>I started with a model gateway to control concurrent requests and retries. I used LangGraph to coordinate an early multi-agent workflow. Then I hit a scheduling problem that the workflow itself couldn't solve.</p>
+<p>My first queue prototype used Kafka with a session key. In my sequential consumer, a slow model call could hold up an unrelated conversation on the same partition. I needed ordering within a conversation and parallelism across conversations.</p>
+<figure class="visual">
+<figcaption>Two conversations, three tasks</figcaption>
+<div class="timeline"><span>Session A</span><strong>01 · Investigate</strong><strong>02 · Follow up</strong>
+<span>Session B</span><strong>01 · Answer</strong><span aria-label="No pending work">Done</span></div>
+<small>Time moves left to right. B can finish while A is still investigating. A’s follow-up waits for its predecessor.</small>
+</figure>
+<p>I chose PostgreSQL to store each task and assign its sequence number in one transaction. Workers use <code>FOR UPDATE SKIP LOCKED</code> to claim eligible work without waiting on another worker’s row lock. A separate eligibility check prevents a worker from skipping ahead in the same session.</p>
+<p>The trade-off is database contention and polling overhead. Redis wakes workers quickly. If a notification disappears, workers still find committed tasks by polling PostgreSQL.</p>
+</section>
+<section>
+<div class="part">02 / Runtime</div>
+<h2>What happens after you press Send?</h2>
+<figure class="visual arch">
+<figcaption>High-level architecture</figcaption>
+<div class="node"><b>Studio</b><span>Define agent · Assign tools · Test a draft</span></div>
+<div class="edge">↓ Publish an approved revision</div>
+<div class="node"><b>Workspace &amp; API</b><span>Route the request and pin the agent version</span></div>
+<div class="edge">↓ Commit the task</div>
+<div class="fork">
+<div class="node"><b>PostgreSQL</b><span>Task order, ownership and results</span></div>
+<div class="node optional"><b>Redis</b><span>Optional wake-up signal after commit</span></div>
+</div>
+<div class="edge">↓ A free worker claims the next eligible task</div>
+<div class="node accent"><b>Worker pool</b><span>Renew lease · Execute agent · Check ownership before saving</span></div>
+<div class="edge">↙ &nbsp; During execution &nbsp; ↘</div>
+<div class="fork"><div class="node"><b>Model gateway</b><span>Provider selection and concurrency limits</span></div><div class="node"><b>Skills &amp; tools</b><span>Assigned instructions and allowed MCP calls</span></div></div>
+<small>Workers manage the lifetime of a task. A separate executor runs the agent. I can change how an agent reasons without rewriting crash recovery.</small>
+</figure>
+<h3>When the first worker comes back</h3>
+<p>I gave each attempt a time-limited lease and a unique claim token. A heartbeat renews the lease. If the worker disappears, recovery checks the expired claim under a lock and can requeue the task within its retry budget.</p>
+<p>Now imagine the original worker was only slow. Its late result carries the old token, so the database rejects the write. The task keeps the agent version it started with, even if someone publishes a new one during recovery.</p>
+<details><summary>Can a retry repeat an external action?</summary><p>Yes. A claim token protects the stored result. A tool could already have created a ticket before its worker crashed. For a write-capable integration I would require an idempotency key supported by the destination or reconcile the earlier action before retrying.</p></details>
+</section>
+<section>
+<div class="part">03 / Measurement</div>
+<h2>Twice the workers, almost the same throughput</h2>
+<p>I used k6 to send eight tasks per second. Doubling the worker slots only moved throughput from 3.9 to 4.3 tasks per second. The queue kept growing. I had increased the number of workers competing for the same five model gateway slots.</p>
+<figure class="visual bench">
+<figcaption>What changed when I raised the gateway limit?</figcaption>
+<div class="legend">Worker slots / gateway slots</div>
+<div class="metrics" role="group" aria-label="Chart metric"><button type="button" aria-pressed="true" data-metric="0">Throughput</button><button type="button" aria-pressed="false" data-metric="1">P95 latency</button><button type="button" aria-pressed="false" data-metric="2">Backlog</button></div>
+<div id="bars" aria-live="polite"></div>
+<small>k6 capacity experiment · 18 Dec 2026 · Mock model providers · One 20-second sample per configuration on separate hosted runners. Throughput uses the end of each run and includes queued work.</small>
+</figure>
+<p>With eight worker slots and ten gateway slots, throughput reached <b>8.1 tasks per second</b>. The backlog held steady at nine tasks. End-to-end p95 fell from <b>16.52 s to 1.39 s</b> compared with the five-slot gateway at the same worker count.</p>
+<p>That isolated a likely bottleneck for this workload. Before sizing a real deployment, I would repeat the experiment with actual provider limits, varied response lengths and longer runs.</p>
+</section>
+<section>
+<div class="part">04 / Evaluation</div>
+<h2>The agent answered 2. Why did the test fail?</h2>
+<p>Two saved cases in Studio had the same title, “Calculate 1 + 1.” Both answers looked correct. In the failed trial the agent had requested <code>increment</code>, an operation the test prohibited. The comparison screen made that look like a math error.</p>
 <div class="example">
-<div class="eyebrow">Interactive example · simulated run</div>
+<div class="eyebrow">Try a related example · Simulated run</div>
 <h3>What is 1 + 1?</h3>
 <p>Agent answered <b>2</b> · No tool calls recorded</p>
 <label><input type="checkbox" id="require-tool"> Require a call to <code>calculate</code></label>
 <div role="status" id="outcome"></div>
 </div>
-<p>For a simple arithmetic question, I care about the answer. For a live weather request, I also want evidence that the agent checked a current source. Separating those requirements makes failures easier to diagnose.</p></section>
-<section><h2>From a draft to a release</h2>
-<ol>
-<li><b>Define the agent.</b> Describe its job in Studio, review suggested skills, and choose which tools it can call through MCP.</li>
-<li><b>Test the change.</b> Write cases or generate them with AI. Compare runs side by side to see which answers, tool calls, or routing decisions changed.</li>
-<li><b>Publish a revision.</b> Run the quality checks against a frozen draft. Keep prior revisions available for rollback.</li>
-</ol></section>
-<section><h2>What happens if a worker crashes?</h2>
-<p>Each task keeps a reference to its agent version. A worker claims the task for a limited time and renews that claim while it runs. If the worker disappears, another worker can recover the task using the same version. The original worker can no longer overwrite the result after losing its claim.</p>
-<div class="chips"><span>Python</span><span>PostgreSQL</span><span>Redis</span><span>MCP</span><span>React</span><span>TypeScript</span></div></section>
-<a href="#projects">← All projects</a></article><p id="progress">Status: In development. Architecture, evaluation results, and a working demo will be added as the project progresses.</p></main><footer><span>© 2026 Oded Goldberg</span><span>Based in Israel · Open to the next challenge</span><span><a href="https://github.com/odedgol">GitHub</a> · <a href="https://www.linkedin.com/in/odedgoldberg/">LinkedIn</a> · <a href="mailto:odedgol@gmail.com">Email</a></span></footer><script>const root=document.documentElement;root.dataset.theme='dark';document.getElementById('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'};const data={'agent-harness':['Agent Harness','I wanted to know what changed when I edited an agent. Did it choose a different tool? Did a previously reliable task start failing? I built Agent Harness to answer those questions before publishing a revision.'],'production-intelligence':['Agentic Production Intelligence','What if production systems could help us understand why they fail? This project explores AI-assisted incident investigation, production signals, potential root causes, and actionable next steps.']};const requirement=document.getElementById('require-tool');
+<p>I separated answer correctness from action checks. I also changed how Studio identifies duplicates. Two cases with the same wording can test different behavior. Equivalent cases can have different titles. Comparing the inputs, fixtures and assertions keeps meaningful differences while preserving the history of old runs.</p>
+</section>
+<section>
+<div class="part">05 / Studio</div>
+<h2>Making a change safe to review</h2>
+<p>Once the runtime could recover work, I wanted a colleague to be able to change an agent without editing the worker code. In Studio, the author describes the job, reviews suggested skills and tools from the catalog, and checks which connections are still missing.</p>
+<figure class="visual cycle">
+<figcaption>From proposal to release</figcaption>
+<div class="node"><b>Draft</b><span>Assign capabilities and write, import or generate test cases</span></div>
+<div class="edge">↓ Freeze the candidate and run the suite</div>
+<div class="node accent"><b>Quality gate</b><span>Compare answers, routing and tool behavior with the baseline</span></div>
+<div class="edge">↙ &nbsp; Review the evidence &nbsp; ↘</div>
+<div class="fork"><div class="node"><b>Fail → Revise</b><span>Inspect the failed check, edit the draft and retest</span></div><div class="node"><b>Pass → Approve</b><span>Publish the tested revision and retain a rollback target</span></div></div>
+<small>After release, an operator can review a reported answer and turn it into a regression case for the next draft.</small>
+</figure>
+<p>One planning bug shaped the design. An AI-generated plan omitted six existing tests. I moved the inventory of saved cases into deterministic code and gave the model the narrower job of suggesting gaps. A reviewer decides what gets added.</p>
+</section>
+<section>
+<div class="part">06 / Company use case</div>
+<h2>Back to the checkout incident</h2>
+<p>Here’s how I would use the platform with a reliability team. The team owns its monitoring systems and exposes read-only tools for release history and error rates. In Studio, an engineer assigns those tools to an incident assistant and adds a skill describing how to compare time windows.</p>
+<p>The first test checks that the assistant consults both sources. A second makes deployment history unavailable. The agent should report the spike, name the missing evidence and leave the cause open. A nearby deployment gives the engineer a lead to investigate.</p>
+<p>A support team could reuse the same scheduling, versioning and evaluation machinery with different tools and policies. The source systems keep their business data. The harness owns execution records and agent configuration.</p>
+<h3>Where I would draw the production boundary</h3>
+<p>This is an engineering project tested in controlled environments. Before a company rollout, I would verify per-user access to each source, define data retention rules and exercise recovery with real provider quotas. The incident workflow above is a proposed application.</p>
+</section>
+<section><h2>What I took away</h2>
+<p>The most useful question changed as I built the system. First it was “Can this task survive a crash?” Then it was “Can I explain why this answer passed?” I ended up needing evidence at both levels, from the worker that owned a task to the tools the agent chose.</p>
+<div class="chips"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>MCP</span><span>OpenTelemetry</span><span>k6</span><span>React</span><span>TypeScript</span></div>
+</section>
+<a href="#projects">← All projects</a></article><p id="progress">Status: In development. Architecture, evaluation results, and a working demo will be added as the project progresses.</p></main><footer><span>© 2026 Oded Goldberg</span><span>Based in Israel · Open to the next challenge</span><span><a href="https://github.com/odedgol">GitHub</a> · <a href="https://www.linkedin.com/in/odedgoldberg/">LinkedIn</a> · <a href="mailto:odedgol@gmail.com">Email</a></span></footer><script>const root=document.documentElement;root.dataset.theme='dark';document.getElementById('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'};const data={'agent-harness':['Agent Harness','I built a Python runtime and a visual studio for AI agents. What began as an experiment in model concurrency grew into a system for running, testing and releasing agents.'],'production-intelligence':['Agentic Production Intelligence','What if production systems could help us understand why they fail? This project explores AI-assisted incident investigation, production signals, potential root causes, and actionable next steps.']};const metrics=[
+['Late-window completions per second. Higher is better.',[3.9,4.3,8.1],' /s'],
+['End-to-end time at the 95th percentile. Lower is better.',[19.65,16.52,1.39],' s'],
+['Tasks waiting at the second backlog sample. Lower is better.',[84,77,9],' tasks']
+];
+const switches=document.querySelectorAll('[data-metric]');
+function chart(index){
+ const [label,values,unit]=metrics[index];
+ const target=document.getElementById('bars');
+ target.replaceChildren();
+ switches.forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.metric)===index)));
+ values.forEach((value,i)=>{
+ const row=document.createElement('div');
+ row.className='chartrow';
+ const config=document.createElement('span'),bar=document.createElement('i'),result=document.createElement('span');
+ config.textContent=['4 / 5','8 / 5','8 / 10'][i];
+ bar.style.width=100*value/Math.max(...values)+'%';
+ result.textContent=value+unit;
+ row.append(config,bar,result);
+ target.append(row)
+ });
+ const description=document.createElement('p');
+ description.textContent=label;
+ target.append(description)
+}
+switches.forEach(button=>button.onclick=()=>chart(Number(button.dataset.metric)));
+chart(0);
+const requirement=document.getElementById('require-tool');
 function explain(){document.getElementById('outcome').textContent=requirement.checked?'Failed · The answer is correct, but the required tool was never called.':'Passed · The answer matches the expected value.'}
 requirement.onchange=explain;explain();
 function route(){
