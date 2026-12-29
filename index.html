@@ -95,6 +95,20 @@ html[data-theme=light] #category-story{--accent:#5344ad;--tint:#eeeaff}
 .category-bar{display:grid;grid-template-columns:4.6em 1fr 5em;gap:6px;align-items:center;line-height:2.4;font-size:clamp(12px,2.4vw,15px)}
 .category-bar b{text-align:right}.category-bar i{background:var(--muted);height:14px;border-radius:3px}.category-bar+.category-bar i{background:var(--accent)}
 @media(min-width:621px) and (max-width:844px){.detail{padding-inline:22px}}
+#category-story .ci-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px}
+#category-story .ci-grid>div{border-top:1px solid var(--border);padding-top:12px;font-size:15px}
+#category-story strong{display:block;color:var(--accent);font-size:14px;margin-bottom:5px}
+#category-story summary{cursor:pointer;color:var(--accent);font-weight:550}
+#category-story details{padding:16px 0;border-block:1px solid var(--border)}
+#category-story button{cursor:pointer}
+#category-story .ci-ask{padding:14px 18px;background:var(--tint);border-radius:14px 14px 2px 14px;margin-left:10%}
+.ci-answer{margin:20px 0}
+.ci-note{border-top:1px solid var(--border);margin-top:18px;padding-top:14px;font-size:15px}
+#ci-next{background:var(--accent);color:var(--bg);border:0;border-radius:8px;min-height:44px;padding:8px 16px;font:inherit;font-weight:600;margin-top:16px}
+#ci-demo button:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+#ci-demo .metrics{gap:6px}
+#ci-demo small{color:var(--muted)}
+@media(max-width:480px){#category-story .fork{grid-template-columns:1fr 1fr}#category-story .node{font-size:14px}#category-story .node span{font-size:13px}#ci-demo .metrics button{flex:auto}}
 </style></head><body><header><a href="#home">Oded Goldberg</a><nav><a href="#home">Home</a><a href="#projects">Projects</a><a href="#posts">Posts</a><a href="mailto:odedgol@gmail.com">Contact</a><button id="theme" aria-label="Toggle light or dark mode">☼</button></nav></header><main id="home"><div class="intro"><div><div class="eyebrow">Hi, I'm</div><h1>Oded Goldberg</h1><div class="role">Senior Software Engineer<br>Applied AI &amp; Backend Systems</div><p>I'm an engineer who enjoys figuring out how complex systems work — and turning that understanding into practical solutions.</p><p>Over 13 years at eBay, I helped build and operate large-scale distributed systems handling millions of products. Today, I'm exploring how to make intelligent software more reliable, measurable, and useful.</p><p>I'm looking for my next engineering challenge — where curiosity, deep technical thinking, and real-world impact come together.</p><div class="social"><a href="https://github.com/odedgol">GitHub ↗</a><a href="https://www.linkedin.com/in/odedgoldberg/">LinkedIn ↗</a><a href="mailto:odedgol@gmail.com">Email ↗</a></div></div><img class="portrait" src="https://avatars.githubusercontent.com/u/4025649?v=4" alt="Oded Goldberg portrait"></div>
 <section id="projects"><div class="section-title"><h2>Featured Projects</h2><span>Two selected projects</span></div><a class="project" href="#agent-harness"><img class="thumb harness-art" src="agent-harness.svg" width="175" height="96" alt=""><div><strong>Agent Harness</strong><p class="question">A self-service platform for building and running AI agents.</p><p class="desc">Teams share tools, test workflows and turn user feedback into regression tests. A shared runtime handles routing and recovery.</p><div class="stack">Python · PostgreSQL · Redis · MCP · React</div></div><span>→</span></a><a class="project" href="#category-insights-agent"><img class="thumb harness-art" src="category-insights-agent.svg" width="175" height="96" alt=""><div><strong>Category Insights Agent</strong><p class="question">Why did catalog quality drop in one market?</p><p class="desc">Investigate catalog changes in plain English. Python calculates the metrics. An LLM helps interpret free-form questions.</p><div class="stack">Python · LangGraph · DuckDB · ClickHouse · MCP</div></div><span>→</span></a></section>
 <section><div class="section-title"><h2>Technologies</h2></div><div class="chips"><span>Python</span><span>Java</span><span>Spring Boot</span><span>Kafka</span><span>OpenSearch</span><span>AWS</span><span>LangGraph</span><span>RAG</span><span>MCP</span><span>Docker</span><span>React</span><span>Observability</span></div></section><section id="posts"><div class="section-title"><h2>Posts</h2><span>Ideas for future writing</span></div><div class="post"><time>Draft idea</time><span>Why I care about AI evaluation</span><span>↗</span></div><div class="post"><time>Draft idea</time><span>Building agents that engineers can trust</span><span>↗</span></div><div class="post"><time>Draft idea</time><span>What large-scale backend engineering taught me</span><span>↗</span></div></section></main><main id="detail" class="detail"><a class="back" href="#home">← Back to home</a><div id="subtitle" class="eyebrow" hidden>Self-service AI agent platform</div><h1 id="detail-title"></h1><p id="detail-text"></p><article id="harness" hidden>
@@ -200,51 +214,98 @@ async for event in client.runs.events(run.id):
 <a href="#projects">← All projects</a></article><article id="category-story" hidden>
 <div class="summary"><span>Applied AI · Catalog analytics</span><a href="https://github.com/odedgol/category-health-analyst/tree/main">View source ↗</a></div>
 <section>
-<div class="part">01 / Motivation</div>
+<div class="part">01 / The problem</div>
 <h2>“Was it just the US?”</h2>
-<p>Imagine a product manager spots a drop in correctly classified running shoes in the US. “What about Germany?” sounds simple. But if the dates, metric or category change along with the market, the comparison is misleading.</p>
-<blockquote>My design rule is simple. Use Python wherever the rules are known. Bring in an LLM when the language needs interpretation.</blockquote>
-<p>The key idea is to treat a follow-up as an edit to a structured query. Here, the agent changes only the market and runs the same calculation again. The product manager can explore the next question without losing the basis for comparison.</p>
+<p>Working with e-commerce catalogs, I kept coming back to a gap between noticing a drop and knowing where to investigate. A product manager could spot fewer correctly classified products in the US. The obvious follow-up was just four words. “What about Germany?”</p>
+<p>Answering it meant reconstructing the category, the metric and both time windows, then changing one filter. A different baseline could make an ordinary week look like an incident.</p>
+<p>I built Category Insights Agent to carry that context from question to question. I designed the conversation flow, implemented the analytical tools in Python and tested how the workflow behaved under load.</p>
+</section>
+<section>
+<div class="part">02 / The engineering challenge</div>
+<h2>A correct number can answer the wrong question</h2>
+<div class="ci-grid">
+<div><strong>Accuracy</strong>Does a drop mean fewer products or a lower share of products? The metric definition matters.</div>
+<div><strong>Context</strong>Which filters should survive when the user changes market, category or analysis?</div>
+<div><strong>Latency and cost</strong>Why pay for a model call when someone has already selected a known action?</div>
+<div><strong>Evidence</strong>Can the analyst distinguish a measured change from a possible explanation?</div>
+</div>
+</section>
+<section>
+<div class="part">03 / My design rule</div>
+<h2>Python first. A model when language gets in the way.</h2>
+<p>I chose Python because the business rules were already precise. A higher image count can be good. A higher count of misclassified products is a warning. I can encode that distinction once and test it against known inputs.</p>
 <figure class="visual">
-<figcaption>Women’s Running Shoes · Taxonomy alignment</figcaption>
-<p>Average number of products correctly classified per day. Switch markets to replay the follow-up.</p>
-<div class="metrics" role="group" aria-label="Demo market"><button type="button" data-country="US" aria-pressed="true">United States</button><button type="button" data-country="Germany" aria-pressed="false">Germany</button></div>
-<div aria-live="polite" aria-atomic="true"><div id="category-values"></div><p id="category-finding"></p></div>
-<svg id="category-chart" viewBox="0 0 560 185" role="img" aria-label="Daily counts relative to the first week's average"></svg>
-<small>July 24 – August 6, 2026 · Synthetic data from the <a href="https://github.com/odedgol/category-health-analyst/blob/main/src/category_insights/mock_data.py">demo generator</a>. Each point shows the daily difference from the first week’s average.</small>
+<figcaption>Where I draw the line</figcaption>
+<div class="ci-grid">
+<div><strong>Python owns the decision</strong>Handle commands and pending choices, validate filters, select predefined tools, query data, compute changes and format results.</div>
+<div><strong>The LLM interprets language</strong>Turn a free-form question into typed fields. Help interpret a date phrase or market name when local rules cannot resolve it.</div>
+</div>
+<small>A structured metric request can skip the model entirely. A new free-form question starts with model extraction. Searching notes can also require embeddings.</small>
 </figure>
-<p>The sample analyst notes mention a taxonomy migration on July 31. That gives the analyst a lead. To check it, I’d compare the products affected by the migration with the ones that lost their category mapping.</p>
+<p>The trade-off is maintenance. Adding a metric means defining its meaning, how to compare it and which direction signals trouble. In return, I can reproduce a result from the same data and inputs even if I change language models.</p>
 </section>
 <section>
-<div class="part">02 / Design</div>
-<h2>Why I put Python first</h2>
-<p>A rise in image count can be good. A rise in misclassified products is a warning. I encode that distinction in Python so I can test it once and apply it consistently across markets. The same inputs and data produce the same numbers, and familiar actions can skip a model call, saving time and cost.</p>
+<div class="part">04 / Architecture</div>
+<h2>Two ways in, one set of calculations</h2>
+<p>I chose LangGraph to make the decision points explicit. A missing category should pause the workflow. A complete request should reach a tool. An unusual change can trigger a search for supporting notes.</p>
 <figure class="visual">
-<figcaption>How a question becomes an answer</figcaption>
-<div class="node accent">1 · Check the conversation in Python<span>Look for a prepared action or an answer to a pending clarification.</span></div>
-<div class="edge">↓</div>
-<div class="fork"><div class="node">Known action · Python<span>Reuse the structured request and apply the selection.</span></div><div class="node optional">Free-form question · LLM<span>Extract the requested action, category, market and dates into structured fields.</span></div></div>
-<div class="edge">↓</div>
-<div class="node">2 · Validate the request<span>Resolve known markets and dates with rules. Ask for clarification if the category is uncertain.</span></div>
-<div class="edge">↓</div>
-<div class="node">3 · Calculate in Python<span>Run a predefined snapshot, trend or comparison tool. Apply the metric’s own rules to flag unexpected changes.</span></div>
-<div class="edge">↓</div>
-<div class="node accent">4 · Show the evidence<span>Return the figures and chart. Search analyst notes when the user asks why or the change crosses a threshold.</span></div>
+<figcaption>From question to evidence</figcaption>
+<div class="fork"><div class="node">Streamlit chat or MCP<span>Ask a question</span></div><div class="node">Structured MCP call<span>Supply IDs, a metric and dates</span></div></div>
+<div class="edge" aria-hidden="true">↓</div>
+<div class="fork"><div class="node">LangGraph<span>Resolve intent, check context and ask for missing details</span></div><div class="node">Direct tool path<span>Validate arguments and skip intent extraction</span></div></div>
+<div class="edge" aria-hidden="true">↓</div>
+<div class="node accent">Shared Python commands<span>Snapshot · Trend · Period comparison</span></div>
+<div class="edge" aria-hidden="true">↓</div>
+<div class="node">Metrics repository<span>DuckDB for development · ClickHouse API for production data</span></div>
+<div class="edge" aria-hidden="true">↓</div>
+<div class="fork"><div class="node">Measured result<span>Values, changes and charts</span></div><div class="node">Optional evidence<span>Chroma retrieves relevant analyst notes for the investigation</span></div></div>
 </figure>
-<p>The LLM can also help resolve unfamiliar date phrases or market names. Python owns the calculation in every path. An analyst note can suggest a cause, but the numbers alone cannot prove it.</p>
-<p>I developed locally with DuckDB and used the ClickHouse API for production data. The public version runs on synthetic fixtures so anyone can explore the workflow without access to internal systems.</p>
+<details><summary>How does it find a change when the user gives no date?</summary><p>For an undated investigation, Python looks back 150 days and checks daily jumps against the median and median absolute deviation. If the spread is zero, it can fall back to standard deviation. One candidate date gives the agent two seven-day windows. Several candidates call for clarification. With none, the workflow can return a snapshot, which leaves the timing unresolved.</p></details>
 </section>
 <section>
-<div class="part">03 / A bug that changed the design</div>
-<h2>When “Trends” returned the same comparison</h2>
-<p>After a comparison, typing “Trends” sometimes produced the exact same bar chart. The previous two date ranges were still present, so the workflow took the comparison path again. The calculation was correct for a question the user had stopped asking.</p>
-<p>I separated the active analysis, the pending choice and the visible transcript. Switching analysis keeps the subject and clears incompatible dates. Switching categories gives the user a choice about reusing filters. Starting over clears the active context while leaving earlier charts readable.</p>
-<blockquote>My regression test became a conversation. Compare two periods, switch to trends, select seven days, then investigate a change.</blockquote>
+<div class="part">05 / Interactive walkthrough</div>
+<h2>Follow one investigation</h2>
+<p>Choose a turn to see what the agent keeps, what it changes and when it looks for evidence. This scripted demo uses synthetic data from the project.</p>
+<figure class="visual" id="ci-demo">
+<figcaption>Women’s Running Shoes · July 24 – August 6, 2026</figcaption>
+<div class="metrics" role="group" aria-label="Conversation turns">
+<button type="button" data-step="0">1 · Period</button>
+<button type="button" data-step="1" data-country="US">2 · US</button>
+<button type="button" data-step="2" data-country="Germany">3 · Germany</button>
+<button type="button" data-step="3">4 · Why?</button>
+<button type="button" data-step="4">5 · Reset</button>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div class="ci-ask"><strong>Product manager</strong><span id="ci-q"></span></div>
+<div class="ci-answer"><strong>Category Insights Agent</strong><span id="ci-a"></span></div>
+<div id="ci-plot"><small id="ci-label"></small><div id="category-values"></div>
+<svg id="category-chart" viewBox="0 0 560 185" role="img" aria-label="Daily counts relative to the first week's average"></svg></div>
+<div class="ci-note"><strong>Under the hood</strong><span id="ci-note"></span></div>
+</div>
+<button type="button" id="ci-next">Next turn →</button>
+<small>Illustrative dialogue · <a href="https://github.com/odedgol/category-health-analyst/blob/main/src/category_insights/mock_data.py">Synthetic metrics ↗</a> · <a href="https://github.com/odedgol/category-health-analyst/blob/main/fixtures/category_notes.yaml">Sample notes ↗</a></small>
+</figure>
 </section>
 <section>
-<div class="part">04 / Engineering trade-offs</div>
+<div class="part">06 / The key idea</div>
+<h2>Treat a follow-up as an edit to the analysis</h2>
+<p>“What about Germany?” changes one field. “Trends” changes the operation and invalidates the two comparison windows. “Start over” clears the working context while leaving previous answers visible.</p>
+<p>I learned this when typing “Trends” brought back the previous comparison chart. The old dates were still steering the query. I separated the visible transcript, the active analysis and the pending choice. My regression test now follows a user across multiple turns.</p>
+<blockquote>Compare two periods. Switch to trends. Select seven days. Investigate a change.</blockquote>
+<p>I applied the same discipline to explanations. When the user asks why or a change crosses a threshold, the workflow can retrieve category-specific notes. A migration mentioned in a note gives an analyst a lead. Confirming it still requires checking which products actually changed.</p>
+</section>
+<section>
+<div class="part">07 / Production considerations</div>
+<h2>What changes outside the demo?</h2>
+<p>I used DuckDB in development to replay the same questions against controlled data. In production I used the ClickHouse API. Keeping access behind a repository let me separate how the data is fetched from how a metric is interpreted. The public project uses synthetic fixtures.</p>
+<details open><summary>How I would scale this for multiple teams</summary>
+<p>I’d scope each query and notes search to the caller’s permitted markets, isolate session state and show data freshness. I’d set deadlines for the database and model separately. If notes were unavailable, I’d return the measured change and mark the explanation as unavailable.</p>
+<p>I’d track queue wait, rejected requests, p95 latency and model calls per investigation. I’d also replay labeled conversations to catch a subtler failure, a fast response about the wrong market.</p></details>
+</section>
+<section>
+<div class="part">08 / Performance</div>
 <h2>What did rebuilding the graph cost?</h2>
-<p>I ran three local trials at 40 requests per second with four workers. Rebuilding the workflow for every question left 49 of 600 requests outside the test queue. Reusing a compiled graph admitted all 600.</p>
+<p>I tested whether I could share a compiled workflow while keeping each analyst’s state separate. At 40 requests per second with four workers, rebuilding the graph for each request caused the test queue to reject 49 of 600 requests. With reuse, it admitted all 600.</p>
 <figure class="visual">
 <figcaption>Median p95 latency across three trials</figcaption>
 <div class="category-bar"><span>Rebuild</span><i></i><b>483 ms</b></div>
@@ -252,11 +313,19 @@ async for event in client.runs.events(run.id):
 <small>Local DuckDB and a simulated 40 ms model delay. Latency excludes rejected work. The bounded queue belongs to the test driver. <a href="https://github.com/odedgol/category-health-analyst/tree/main/benchmarks">Reproduce the experiment ↗</a></small>
 </figure>
 <p>The improvement justified compiling once per runtime. It also made session isolation critical. I tested two interleaved conversations against one graph to make sure one analyst’s choices stayed out of the other’s results.</p>
+
+<p>At 120 requests per second, even the reused graph with four workers saw 771 of 1,800 requests rejected. That’s why I report admission alongside latency. Before increasing concurrency, I’d measure where requests wait and how much load the data and model providers can absorb.</p>
+</section>
+<section>
+<div class="part">09 / What I learned</div>
+<h2>The best test was the next question</h2>
+<p>A single answer could pass every arithmetic check and still leave the user with a broken investigation. I learned to test what the system remembers, what it discards and when it should stop to ask for help.</p>
+<p>That lesson connects this application to <a href="#agent-harness">Agent Harness ↗</a>, where I explore how to make tool access, evaluation and runtime behavior reusable across agents.</p>
 <div class="chips"><span>Python</span><span>LangGraph</span><span>DuckDB</span><span>ClickHouse API</span><span>Chroma</span><span>MCP</span></div>
 <p><a href="https://github.com/odedgol/category-health-analyst/blob/main/docs/SYSTEM_DESIGN.md">System design ↗</a> · <a href="https://github.com/odedgol/category-health-analyst/blob/main/docs/CONVERSATIONS.md">Conversation walkthrough ↗</a></p>
 </section>
 <a href="#projects">← All projects</a>
-</article><p id="progress">Status: In development. Architecture, evaluation results, and a working demo will be added as the project progresses.</p></main><footer><span>© 2026 Oded Goldberg</span><span>Based in Israel · Open to the next challenge</span><span><a href="https://github.com/odedgol">GitHub</a> · <a href="https://www.linkedin.com/in/odedgoldberg/">LinkedIn</a> · <a href="mailto:odedgol@gmail.com">Email</a></span></footer><script>const root=document.documentElement;root.dataset.theme='dark';document.getElementById('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'};const data={'category-insights-agent':['Category Insights Agent','I built this agent so product managers could investigate a drop in catalog quality without rewriting SQL for every follow-up.'],'agent-harness':['Agent Harness','I built a standalone platform where teams can create agents, connect shared tools, test complete workflows and publish them for people to use in chat.'],'production-intelligence':['Agentic Production Intelligence','What if production systems could help us understand why they fail? This project explores AI-assisted incident investigation, production signals, potential root causes, and actionable next steps.']};const metrics=[
+</article><p id="progress">Status: In development. Architecture, evaluation results, and a working demo will be added as the project progresses.</p></main><footer><span>© 2026 Oded Goldberg</span><span>Based in Israel · Open to the next challenge</span><span><a href="https://github.com/odedgol">GitHub</a> · <a href="https://www.linkedin.com/in/odedgoldberg/">LinkedIn</a> · <a href="mailto:odedgol@gmail.com">Email</a></span></footer><script>const root=document.documentElement;root.dataset.theme='dark';document.getElementById('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'};const data={'category-insights-agent':['Category Insights Agent','I built a conversational analyst that lets product teams investigate catalog quality across markets without rewriting SQL for every follow-up.'],'agent-harness':['Agent Harness','I built a standalone platform where teams can create agents, connect shared tools, test complete workflows and publish them for people to use in chat.'],'production-intelligence':['Agentic Production Intelligence','What if production systems could help us understand why they fail? This project explores AI-assisted incident investigation, production signals, potential root causes, and actionable next steps.']};const metrics=[
 ['Late-window completions per second. Higher is better.',[3.9,4.3,8.1],' /s'],
 ['End-to-end time at the 95th percentile. Lower is better.',[19.65,16.52,1.39],' s'],
 ['Tasks waiting at the second backlog sample. Lower is better.',[84,77,9],' tasks']
@@ -298,14 +367,11 @@ const marketSeries={
  US:[2302,2343,2306,2353,2300,2317,2302,2149,2168,2166,2180,2138,2224,2185],
  Germany:[1585,1556,1611,1588,1559,1579,1607,1580,1586,1584,1589,1557,1590,1580]
 };
-const countries=document.querySelectorAll('[data-country]');
 function showMarket(country){
  const series=marketSeries[country],avg=start=>series.slice(start,start+7).reduce((a,b)=>a+b,0)/7;
  const first=avg(0),last=avg(7),pct=100*(last/first-1);
  const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
- countries.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.country===country)));
  document.getElementById('category-values').textContent=fmt(first)+' → '+fmt(last)+'   ('+pct.toFixed(2)+'%)';
- document.getElementById('category-finding').textContent=country==='US'?'The US average fell sharply in the second week. Did Germany see the same drop?':'Germany stayed close to its baseline. I’d check US-specific changes first.';
  const points=series.map((v,i)=>[62+37*i,56-11*(v/first-1)*100]);
  document.getElementById('category-chart').innerHTML=
  '<rect x="302.5" y="4" width="258" height="149" fill="var(--tint)" rx="5"/>'+
@@ -314,8 +380,31 @@ function showMarket(country){
  points.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="var(--accent)"><title>'+country+' · Day '+(i+1)+' · '+series[i]+'</title></circle>').join('')+
  '<text x="62" y="178">Jul 24</text><text x="312" y="178">Jul 31</text><text x="550" text-anchor="end" y="178">Aug 6</text>';
 }
-countries.forEach(b=>b.onclick=()=>showMarket(b.dataset.country));
-showMarket('US');
+const turns=[
+["How is the US doing on correctly classified products in Women’s Running Shoes?","Which period should I check? I can show a snapshot, a trend or a comparison.","The category and market are known. The agent asks for the missing time window before calculating."],
+["Compare the daily average for July 31–August 6 with the previous seven days.","The average daily count fell 6.24% in the US. Did the same thing happen elsewhere?","Python compares two equal windows using the earlier week as the baseline.","US"],
+["What about Germany?","Germany’s daily average fell just 0.17%. I’d investigate the US first.","Only the market changes. The category, metric, dates and comparison stay fixed.","Germany"],
+["Why did the US count drop?","A July 30 analyst note mentions a taxonomy migration scheduled for July 31. The timing fits. I’d check whether affected products actually lost their mapping.","The question returns to the US and requests evidence. The workflow searches category notes. Timing alone cannot establish causation.","US"],
+["Let’s start over.","Which category would you like to investigate next?","Reset clears the active filters, pending choice and previous selection. Earlier messages remain visible in the app."]
+];
+const controls=document.querySelectorAll('#ci-demo [data-step]');
+const el=id=>document.getElementById(id);
+function replay(i){
+ const [question,answer,note,market]=turns[i];
+ controls.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.step)===i)));
+ el('ci-q').textContent=question;
+ el('ci-a').textContent=answer;
+ el('ci-note').textContent=note;
+ el('ci-plot').hidden=!market;
+ if(market){
+ showMarket(market);
+ el('ci-label').textContent=market+' · Daily average, first week → second week. Chart shows daily change relative to the first week’s average.';
+ }
+ el('ci-next').textContent=i===4?'Replay from the beginning ↻':'Next turn →';
+ el('ci-next').onclick=()=>{replay((i+1)%turns.length);if(el('ci-q').getBoundingClientRect().top<0)el('ci-demo').scrollIntoView({block:'start'})};
+}
+controls.forEach(b=>b.onclick=()=>replay(Number(b.dataset.step)));
+replay(0);
 function route(){
 if(location.hash==='#truthlens')history.replaceState(null,'','#agent-harness');
 const key=location.hash.slice(1), d=Object.hasOwn(data,key)?data[key]:null;
