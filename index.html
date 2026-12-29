@@ -135,7 +135,18 @@ html[data-theme=light] #category-story{--accent:#5344ad;--tint:#eeeaff}
 <div class="edge">↓ Combine the two results</div>
 <div class="node"><b>One reply in Workspace</b><span>Inspect the agent and completed calls under “How it was answered”</span></div>
 <small>The offline suite checks delegation and both calls against fixed data, so today’s weather cannot change yesterday’s test.</small></figure></details>
-<figure class="visual actual"><figcaption>Workspace · The answer and its tool history</figcaption><div class="screen"><a href="agent-harness/workspace.jpg?v=4e653ab4" target="_blank" rel="noopener" aria-label="Open Workspace · The answer and its tool history at full size in a new tab"><img loading="lazy" src="agent-harness/workspace.jpg?v=4e653ab4" width="1049" height="333" alt="The travel planner answers a question about Tokyo in English. The activity panel shows weather_forecast and world_time completed."></a><small>I chose <b>@travel_planner</b> directly and asked for Tokyo’s local time and weather. The activity panel shows that both <b>weather_forecast</b> and <b>world_time</b> completed.</small></div></figure>
+<figure class="visual actual" id="route-demo">
+<figcaption>Same question, two ways to choose an agent</figcaption>
+<div class="metrics" role="group" aria-label="Compare routing modes">
+<button type="button" aria-pressed="true" aria-controls="route-auto">Auto · Supervisor</button>
+<button type="button" aria-pressed="false" aria-controls="route-manual">Manual · @mention</button>
+</div>
+<div class="screen" id="route-auto">
+<a href="agent-harness/workspace-auto.jpg" target="_blank" rel="noopener" aria-label="Open automatic routing at full size in a new tab"><img loading="lazy" src="agent-harness/workspace-auto.jpg" width="1152" height="315" alt="Tokyo question without a mention. Auto selects travel_planner and the time and weather calls complete."></a>
+<small>I asked for Tokyo’s time and weather in a new chat. The semantic supervisor chose <b>travel_planner</b> automatically. Both <b>world_time</b> and <b>weather_forecast</b> completed.</small></div>
+<div class="screen" id="route-manual" hidden><a href="agent-harness/workspace.jpg?v=4e653ab4" target="_blank" rel="noopener" aria-label="Open Workspace · The answer and its tool history at full size in a new tab"><img loading="lazy" src="agent-harness/workspace.jpg?v=4e653ab4" width="1049" height="333" alt="The travel planner answers a question about Tokyo in English. The activity panel shows weather_forecast and world_time completed."></a>
+<small>I prefixed the same question with <b>@travel_planner</b>. The <b>Mention</b> label shows that I chose the agent directly. The tools ran again, so the time and temperature reflect a different moment.</small></div>
+</figure>
 
 <p><b>Manual routing · Feature branch.</b> I also built a way to select an agent for one turn with <code>@travel_planner</code>, pin it for follow-ups or return to Auto. An explicit choice still goes through the runtime’s permission checks.</p>
 </section><section>
@@ -330,6 +341,14 @@ async for event in client.runs.events(run.id):
 ['End-to-end time at the 95th percentile. Lower is better.',[19.65,16.52,1.39],' s'],
 ['Tasks waiting at the second backlog sample. Lower is better.',[84,77,9],' tasks']
 ];
+const routingModes=document.querySelectorAll('#route-demo button');
+routingModes.forEach(choice=>choice.addEventListener('click',()=>{
+  routingModes.forEach(item=>{
+    const selected=item===choice;
+    item.setAttribute('aria-pressed',String(selected));
+    document.getElementById(item.getAttribute('aria-controls')).hidden=!selected;
+  });
+}));
 const shots=document.querySelectorAll('#harness [data-shot]');
 shots.forEach(button=>button.addEventListener('click',()=>{
   shots.forEach(item=>{
