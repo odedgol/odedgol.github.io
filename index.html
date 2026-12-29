@@ -83,8 +83,20 @@ html[data-theme=light] #harness{--accent:#086457;--tint:#e3f5ef}
 #harness .actual .screen img{max-width:100%;margin-inline:auto}
 #harness .actual .screen a:has(img[width="666"]){max-width:510px;margin:auto}
 @media(max-width:560px){#harness .actual{padding:10px}}
+#category-story{--accent:#b6acff;--tint:#24213f;font-size:16px;line-height:1.72;overflow-wrap:anywhere}
+html[data-theme=light] #category-story{--accent:#5344ad;--tint:#eeeaff}
+#category-story section{padding:34px 0}
+#category-story h2{font-size:clamp(23px,4vw,30px);line-height:1.23;letter-spacing:-.025em}
+#category-story .part{font:13px/1.5 ui-monospace,monospace;color:var(--accent);margin-bottom:10px}
+#category-story a{text-underline-offset:4px}
+#category-story blockquote{margin:22px 0;padding:2px 18px;border-left:2px solid var(--accent);font-size:19px}
+#category-values{font-size:clamp(17px,4vw,28px);font-weight:550;font-variant-numeric:tabular-nums;color:var(--accent)}
+#category-chart{display:block;width:100%;font:18px system-ui;fill:var(--muted)}
+.category-bar{display:grid;grid-template-columns:4.6em 1fr 5em;gap:6px;align-items:center;line-height:2.4;font-size:clamp(12px,2.4vw,15px)}
+.category-bar b{text-align:right}.category-bar i{background:var(--muted);height:14px;border-radius:3px}.category-bar+.category-bar i{background:var(--accent)}
+@media(min-width:621px) and (max-width:844px){.detail{padding-inline:22px}}
 </style></head><body><header><a href="#home">Oded Goldberg</a><nav><a href="#home">Home</a><a href="#projects">Projects</a><a href="#posts">Posts</a><a href="mailto:odedgol@gmail.com">Contact</a><button id="theme" aria-label="Toggle light or dark mode">☼</button></nav></header><main id="home"><div class="intro"><div><div class="eyebrow">Hi, I'm</div><h1>Oded Goldberg</h1><div class="role">Senior Software Engineer<br>Applied AI &amp; Backend Systems</div><p>I'm an engineer who enjoys figuring out how complex systems work — and turning that understanding into practical solutions.</p><p>Over 13 years at eBay, I helped build and operate large-scale distributed systems handling millions of products. Today, I'm exploring how to make intelligent software more reliable, measurable, and useful.</p><p>I'm looking for my next engineering challenge — where curiosity, deep technical thinking, and real-world impact come together.</p><div class="social"><a href="https://github.com/odedgol">GitHub ↗</a><a href="https://www.linkedin.com/in/odedgoldberg/">LinkedIn ↗</a><a href="mailto:odedgol@gmail.com">Email ↗</a></div></div><img class="portrait" src="https://avatars.githubusercontent.com/u/4025649?v=4" alt="Oded Goldberg portrait"></div>
-<section id="projects"><div class="section-title"><h2>Featured Projects</h2><span>Two selected projects</span></div><a class="project" href="#agent-harness"><img class="thumb harness-art" src="agent-harness.svg" width="175" height="96" alt=""><div><strong>Agent Harness</strong><p class="question">A self-service platform for building and running AI agents.</p><p class="desc">Teams share tools, test workflows and turn user feedback into regression tests. A shared runtime handles routing and recovery.</p><div class="stack">Python · PostgreSQL · Redis · MCP · React</div></div><span>→</span></a><a class="project" href="#production-intelligence"><div class="thumb">Signals → Insight</div><div><strong>Agentic Production Intelligence</strong><p class="question">What if production systems could help us understand why they fail?</p><p class="desc">An AI investigation system designed to connect production signals, explore potential root causes, and recommend actionable next steps.</p><div class="stack">Agents · Observability · Distributed Systems · Python</div></div><span>→</span></a></section>
+<section id="projects"><div class="section-title"><h2>Featured Projects</h2><span>Two selected projects</span></div><a class="project" href="#agent-harness"><img class="thumb harness-art" src="agent-harness.svg" width="175" height="96" alt=""><div><strong>Agent Harness</strong><p class="question">A self-service platform for building and running AI agents.</p><p class="desc">Teams share tools, test workflows and turn user feedback into regression tests. A shared runtime handles routing and recovery.</p><div class="stack">Python · PostgreSQL · Redis · MCP · React</div></div><span>→</span></a><a class="project" href="#category-insights-agent"><img class="thumb harness-art" src="category-insights-agent.svg" width="175" height="96" alt=""><div><strong>Category Insights Agent</strong><p class="question">Why did catalog quality drop in one market?</p><p class="desc">A conversational analyst for product teams. Compare category metrics, investigate changes and switch markets without rebuilding the query.</p><div class="stack">Python · LangGraph · DuckDB · ClickHouse · MCP</div></div><span>→</span></a></section>
 <section><div class="section-title"><h2>Technologies</h2></div><div class="chips"><span>Python</span><span>Java</span><span>Spring Boot</span><span>Kafka</span><span>OpenSearch</span><span>AWS</span><span>LangGraph</span><span>RAG</span><span>MCP</span><span>Docker</span><span>React</span><span>Observability</span></div></section><section id="posts"><div class="section-title"><h2>Posts</h2><span>Ideas for future writing</span></div><div class="post"><time>Draft idea</time><span>Why I care about AI evaluation</span><span>↗</span></div><div class="post"><time>Draft idea</time><span>Building agents that engineers can trust</span><span>↗</span></div><div class="post"><time>Draft idea</time><span>What large-scale backend engineering taught me</span><span>↗</span></div></section></main><main id="detail" class="detail"><a class="back" href="#home">← Back to home</a><div id="subtitle" class="eyebrow" hidden>Self-service AI agent platform</div><h1 id="detail-title"></h1><p id="detail-text"></p><article id="harness" hidden>
 <div class="summary"><span>Independent engineering project</span><span>Studio · Workspace · Runtime</span></div>
 <p>A team that knows its domain should be able to build an agent without writing a queue, a model gateway or an evaluation service. I built those pieces once and connected them to two interfaces. Teams design and operate agents in <b>Studio</b>. People use them in <b>Workspace</b>.</p>
@@ -185,7 +197,65 @@ html[data-theme=light] #harness{--accent:#086457;--tint:#e3f5ef}
 async for event in client.runs.events(run.id):
     await ui.forward(event)</code></pre><p>Omit the agent for automatic routing. A retry would reuse the submission key. After a disconnect, the SDK would reconnect to the existing run.</p></details>
 <p>Next, developers could declare agents in code, reference approved resources and run candidate evaluations in CI. Publishing would still require the same quality gate and explicit approval.</p><div class="chips"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>PostgreSQL</span><span>Redis</span><span>MCP</span><span>OpenTelemetry</span><span>k6</span><span>React</span><span>TypeScript</span></div></section>
-<a href="#projects">← All projects</a></article><p id="progress">Status: In development. Architecture, evaluation results, and a working demo will be added as the project progresses.</p></main><footer><span>© 2026 Oded Goldberg</span><span>Based in Israel · Open to the next challenge</span><span><a href="https://github.com/odedgol">GitHub</a> · <a href="https://www.linkedin.com/in/odedgoldberg/">LinkedIn</a> · <a href="mailto:odedgol@gmail.com">Email</a></span></footer><script>const root=document.documentElement;root.dataset.theme='dark';document.getElementById('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'};const data={'agent-harness':['Agent Harness','I built a standalone platform where teams can create agents, connect shared tools, test complete workflows and publish them for people to use in chat.'],'production-intelligence':['Agentic Production Intelligence','What if production systems could help us understand why they fail? This project explores AI-assisted incident investigation, production signals, potential root causes, and actionable next steps.']};const metrics=[
+<a href="#projects">← All projects</a></article><article id="category-story" hidden>
+<div class="summary"><span>Applied AI · Catalog analytics</span><a href="https://github.com/odedgol/category-health-analyst/tree/main">View source ↗</a></div>
+<section>
+<div class="part">01 / The question</div>
+<h2>“Was it just the US?”</h2>
+<p>A product manager sees a drop in the number of products assigned to the right catalog category. The first question is how much changed. The next one is usually shorter. “What about Germany?”</p>
+<p>That second question shaped the design. To answer it, the agent has to remember which category, metric and dates we were looking at, then change exactly one filter.</p>
+<figure class="visual">
+<figcaption>Women’s Running Shoes · Taxonomy alignment</figcaption>
+<p>Average number of products correctly classified per day. Switch markets to replay the follow-up.</p>
+<div class="metrics" role="group" aria-label="Demo market"><button type="button" data-country="US" aria-pressed="true">United States</button><button type="button" data-country="Germany" aria-pressed="false">Germany</button></div>
+<div aria-live="polite" aria-atomic="true"><div id="category-values"></div><p id="category-finding"></p></div>
+<svg id="category-chart" viewBox="0 0 560 185" role="img" aria-label="Daily counts relative to the first week's average"></svg>
+<small>July 24 – August 6, 2026 · Synthetic data from the <a href="https://github.com/odedgol/category-health-analyst/blob/main/src/category_insights/mock_data.py">demo generator</a>. Each point shows the daily difference from the first week’s average.</small>
+</figure>
+<p>The sample analyst notes mention a taxonomy migration on July 31. That gives the analyst a lead. To check it, I’d compare the products affected by the migration with the ones that lost their category mapping.</p>
+</section>
+<section>
+<div class="part">02 / Design</div>
+<h2>Who should calculate the answer?</h2>
+<p>I started with a small set of predefined tools for snapshots, historical series and comparisons. Each metric has a definition and a direction of improvement. A higher image count can be good. A higher count of incorrectly classified products is a warning.</p>
+<p>I use Python for those rules and the arithmetic. The model interprets free-form questions, while familiar commands, dates and market names can take a direct path. An uncertain category match pauses the query for confirmation.</p>
+<figure class="visual">
+<figcaption>From question to evidence</figcaption>
+<div class="node accent">Chat or MCP client<span>“Compare this week with last week.”</span></div>
+<div class="edge">↓</div>
+<div class="fork"><div class="node">Known action<span>Apply a command or filter</span></div><div class="node">Free-form question<span>Extract structured fields with an LLM</span></div></div>
+<div class="edge">↓</div>
+<div class="node">LangGraph workflow<span>Resolve the category and market, check dates, ask for missing details</span></div>
+<div class="edge">↓</div>
+<div class="fork"><div class="node">Metric tools<span>Read and compare daily values</span></div><div class="node optional">Related notes<span>Search Chroma when an explanation is needed</span></div></div>
+<div class="edge">↓</div>
+<div class="node accent">Answer, chart and supporting context</div>
+</figure>
+<p>I developed locally with DuckDB and used the ClickHouse API for production data. The public version runs on synthetic fixtures so anyone can explore the workflow without access to internal systems.</p>
+</section>
+<section>
+<div class="part">03 / A bug that changed the design</div>
+<h2>When “Trends” returned the same comparison</h2>
+<p>After a comparison, typing “Trends” sometimes produced the exact same bar chart. The previous two date ranges were still present, so the workflow took the comparison path again. The calculation was correct for a question the user had stopped asking.</p>
+<p>I separated the active analysis, the pending choice and the visible transcript. Switching analysis keeps the subject and clears incompatible dates. Switching categories gives the user a choice about reusing filters. Starting over clears the active context while leaving earlier charts readable.</p>
+<blockquote>My regression test became a conversation. Compare two periods, switch to trends, select seven days, then investigate a change.</blockquote>
+</section>
+<section>
+<div class="part">04 / Engineering trade-offs</div>
+<h2>What did rebuilding the graph cost?</h2>
+<p>I ran three local trials at 40 requests per second with four workers. Rebuilding the workflow for every question left 49 of 600 requests outside the test queue. Reusing a compiled graph admitted all 600.</p>
+<figure class="visual">
+<figcaption>Median p95 latency across three trials</figcaption>
+<div class="category-bar"><span>Rebuild</span><i></i><b>483 ms</b></div>
+<div class="category-bar"><span>Reuse</span><i style="width:14.06%"></i><b>68 ms</b></div>
+<small>Local DuckDB and a simulated 40 ms model delay. Latency excludes rejected work. The bounded queue belongs to the test driver. <a href="https://github.com/odedgol/category-health-analyst/tree/main/benchmarks">Reproduce the experiment ↗</a></small>
+</figure>
+<p>The improvement justified compiling once per runtime. It also made session isolation critical. I tested two interleaved conversations against one graph to make sure one analyst’s choices stayed out of the other’s results.</p>
+<div class="chips"><span>Python</span><span>LangGraph</span><span>DuckDB</span><span>ClickHouse API</span><span>Chroma</span><span>MCP</span></div>
+<p><a href="https://github.com/odedgol/category-health-analyst/blob/main/docs/SYSTEM_DESIGN.md">System design ↗</a> · <a href="https://github.com/odedgol/category-health-analyst/blob/main/docs/CONVERSATIONS.md">Conversation walkthrough ↗</a></p>
+</section>
+<a href="#projects">← All projects</a>
+</article><p id="progress">Status: In development. Architecture, evaluation results, and a working demo will be added as the project progresses.</p></main><footer><span>© 2026 Oded Goldberg</span><span>Based in Israel · Open to the next challenge</span><span><a href="https://github.com/odedgol">GitHub</a> · <a href="https://www.linkedin.com/in/odedgoldberg/">LinkedIn</a> · <a href="mailto:odedgol@gmail.com">Email</a></span></footer><script>const root=document.documentElement;root.dataset.theme='dark';document.getElementById('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'};const data={'category-insights-agent':['Category Insights Agent','I built a conversational analyst that helps product teams compare catalog quality across markets, spot changes and investigate what might explain them.'],'agent-harness':['Agent Harness','I built a standalone platform where teams can create agents, connect shared tools, test complete workflows and publish them for people to use in chat.'],'production-intelligence':['Agentic Production Intelligence','What if production systems could help us understand why they fail? This project explores AI-assisted incident investigation, production signals, potential root causes, and actionable next steps.']};const metrics=[
 ['Late-window completions per second. Higher is better.',[3.9,4.3,8.1],' /s'],
 ['End-to-end time at the 95th percentile. Lower is better.',[19.65,16.52,1.39],' s'],
 ['Tasks waiting at the second backlog sample. Lower is better.',[84,77,9],' tasks']
@@ -223,11 +293,37 @@ chart(0);
 const requirement=document.getElementById('require-tool');
 function explain(){document.getElementById('outcome').textContent=requirement.checked?'Failed · The answer is correct, but the required tool was never called.':'Passed · The answer matches the expected value.'}
 requirement.onchange=explain;explain();
+const marketSeries={
+ US:[2302,2343,2306,2353,2300,2317,2302,2149,2168,2166,2180,2138,2224,2185],
+ Germany:[1585,1556,1611,1588,1559,1579,1607,1580,1586,1584,1589,1557,1590,1580]
+};
+const countries=document.querySelectorAll('[data-country]');
+function showMarket(country){
+ const series=marketSeries[country],avg=start=>series.slice(start,start+7).reduce((a,b)=>a+b,0)/7;
+ const first=avg(0),last=avg(7),pct=100*(last/first-1);
+ const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+ countries.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.country===country)));
+ document.getElementById('category-values').textContent=fmt(first)+' → '+fmt(last)+'   ('+pct.toFixed(2)+'%)';
+ document.getElementById('category-finding').textContent=country==='US'?'The US average fell sharply in the second week. Did Germany see the same drop?':'Germany stayed close to its baseline. I’d check US-specific changes first.';
+ const points=series.map((v,i)=>[62+37*i,56-11*(v/first-1)*100]);
+ document.getElementById('category-chart').innerHTML=
+ '<rect x="302.5" y="4" width="258" height="149" fill="var(--tint)" rx="5"/>'+
+ [4,0,-4,-8].map(n=>'<path stroke="var(--muted)" opacity=".35" stroke-dasharray="4 4" d="M51 '+(56-n*11)+'h505"/><text x="0" y="'+(62-n*11)+'">'+n+'%</text>').join('')+
+ '<polyline points="'+points.join(' ')+'" fill="none" stroke="var(--accent)" stroke-width="3.5"/>'+
+ points.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="var(--accent)"><title>'+country+' · Day '+(i+1)+' · '+series[i]+'</title></circle>').join('')+
+ '<text x="62" y="178">Jul 24</text><text x="312" y="178">Jul 31</text><text x="550" text-anchor="end" y="178">Aug 6</text>';
+}
+countries.forEach(b=>b.onclick=()=>showMarket(b.dataset.country));
+showMarket('US');
 function route(){
 if(location.hash==='#truthlens')history.replaceState(null,'','#agent-harness');
 const key=location.hash.slice(1), d=Object.hasOwn(data,key)?data[key]:null;
 const selected=key==='agent-harness';
 document.getElementById('harness').hidden=!selected;
-document.getElementById('subtitle').hidden=!selected;
-document.getElementById('progress').hidden=selected;
+const category=key==='category-insights-agent';
+document.getElementById('category-story').hidden=!category;
+const subtitle=document.getElementById('subtitle');
+subtitle.hidden=!selected&&!category;
+subtitle.textContent=category?'Conversational analytics for e-commerce':'Self-service AI agent platform';
+document.getElementById('progress').hidden=selected||category;
 document.title=d?d[0]+' — Oded Goldberg':'Oded Goldberg — Software Engineer & Applied AI';document.getElementById('home').style.display=d?'none':'block';document.getElementById('detail').style.display=d?'block':'none';if(d){document.getElementById('detail-title').textContent=d[0];document.getElementById('detail-text').textContent=d[1];window.scrollTo({top:0,behavior:"instant"})}else if(key==="projects"||key==="posts")document.getElementById(key).scrollIntoView()}window.addEventListener('hashchange',route);route()</script></body></html>

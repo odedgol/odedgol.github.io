@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 192" fill="none">
+<title>Category Insights Agent — investigating a drop in a category metric</title>
+<defs>
+ <radialGradient id="sky"><stop stop-color="#383466"/><stop offset="1" stop-color="#0d1123"/></radialGradient>
+ <linearGradient id="bar" x2="0" y2="1"><stop stop-color="#9688fd"/><stop offset="1" stop-color="#24255a"/></linearGradient>
+ <linearGradient id="lens" x2="1" y2="1"><stop stop-color="#e2eaff"/><stop offset=".5" stop-color="#8a8fff"/><stop offset="1" stop-color="#564fbe"/></linearGradient>
+ <pattern id="grid" width="36" height="18" patternUnits="userSpaceOnUse"><path d="M0 9 18 0 36 9 18 18Z" stroke="#aea7ff" stroke-opacity=".11"/></pattern>
+ <filter id="light" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<rect width="350" height="192" fill="url(#sky)"/><rect width="350" height="192" fill="url(#grid)"/>
+<g transform="translate(56 76)"><path d="M-13 0v73l13 7 13-7V0" fill="url(#bar)" stroke="#938fff" stroke-opacity=".55"/><path d="M0 7v73l13-7V0" fill="#201d56" opacity=".63"/><path d="M-13 0 0-7 13 0 0 7Z" fill="#c6c2ff"/></g>
+<g transform="translate(92 61)"><path d="M-13 0v88l13 7 13-7V0" fill="url(#bar)" stroke="#938fff" stroke-opacity=".55"/><path d="M0 7v88l13-7V0" fill="#201d56" opacity=".63"/><path d="M-13 0 0-7 13 0 0 7Z" fill="#c6c2ff"/></g>
+<g transform="translate(128 43)"><path d="M-13 0v106l13 7 13-7V0" fill="url(#bar)" stroke="#938fff" stroke-opacity=".55"/><path d="M0 7v106l13-7V0" fill="#201d56" opacity=".63"/><path d="M-13 0 0-7 13 0 0 7Z" fill="#c6c2ff"/></g>
+<g transform="translate(164 52)"><path d="M-13 0v97l13 7 13-7V0" fill="url(#bar)" stroke="#938fff" stroke-opacity=".55"/><path d="M0 7v97l13-7V0" fill="#201d56" opacity=".63"/><path d="M-13 0 0-7 13 0 0 7Z" fill="#c6c2ff"/></g>
+<g transform="translate(200 102)"><path d="M-13 0v47l13 7 13-7V0" fill="url(#bar)" stroke="#938fff" stroke-opacity=".55"/><path d="M0 7v47l13-7V0" fill="#201d56" opacity=".63"/><path d="M-13 0 0-7 13 0 0 7Z" fill="#c6c2ff"/></g>
+<g transform="translate(236 92)"><path d="M-13 0v57l13 7 13-7V0" fill="url(#bar)" stroke="#938fff" stroke-opacity=".55"/><path d="M0 7v57l13-7V0" fill="#201d56" opacity=".63"/><path d="M-13 0 0-7 13 0 0 7Z" fill="#c6c2ff"/></g>
+<g transform="translate(272 79)"><path d="M-13 0v70l13 7 13-7V0" fill="url(#bar)" stroke="#938fff" stroke-opacity=".55"/><path d="M0 7v70l13-7V0" fill="#201d56" opacity=".63"/><path d="M-13 0 0-7 13 0 0 7Z" fill="#c6c2ff"/></g>
+<circle cx="195" cy="89" r="48" fill="#101535" opacity=".65"/>
+<path d="M233 125 277 167" stroke="#473ca2" stroke-width="18" stroke-linecap="round"/><path d="M230 121 274 163" stroke="url(#lens)" stroke-width="12" stroke-linecap="round"/>
+<path id="line" d="M56 57 92 42 128 24 164 33 200 85 236 73 272 60" stroke="#ffb454" stroke-width="4" stroke-linejoin="round"/>
+<use href="#line" filter="url(#light)"/><circle cx="200" cy="85" r="14" fill="#ffb454" opacity=".22"/><circle cx="200" cy="85" r="7" fill="#ffe6b2" stroke="#ffab47" stroke-width="3"/>
+<circle cx="195" cy="89" r="52" stroke="url(#lens)" stroke-width="9"/><circle cx="195" cy="89" r="47" stroke="#d6d5ff" stroke-width="2"/><path d="M157 73Q171 43 202 49" stroke="white" stroke-opacity=".48" stroke-width="3" stroke-linecap="round"/>
+</svg>
