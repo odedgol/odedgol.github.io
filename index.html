@@ -149,6 +149,12 @@ html[data-theme=light] #category-story{--accent:#5344ad;--tint:#eeeaff}
 </figure>
 
 <p><b>Manual routing · Feature branch.</b> I also built a way to select an agent for one turn with <code>@travel_planner</code>, pin it for follow-ups or return to Auto. An explicit choice still goes through the runtime’s permission checks.</p>
+<h3>What if I only need a skill once?</h3>
+<p><b>Chat skills · Feature branch.</b> I wanted to edit a travel note without changing the agent planning my trip. I can review a skill in chat, install it for this conversation and send <code>/editor Helo Tokyo</code>. The editor gets the sentence and its instructions. My next travel question still goes to the same pinned planner.</p>
+<figure class="visual"><figcaption>From a package to a one-off command</figcaption><div class="flow"><div class="node"><b>Inspect</b><span>Read the instructions and check dependencies</span></div><div class="edge" aria-hidden="true"></div><div class="node"><b>Choose scope</b><span>Save the reviewed version for me or this chat</span></div><div class="edge" aria-hidden="true"></div><div class="node"><b>Run once</b><span>Send text to the model with no tool access</span></div></div><small>Scripts and MCP dependencies go through the administrator’s review and agent release process. A pasted npx command identifies a GitHub source. The server never runs it as a shell command.</small></figure>
+<h3>What is the agent doing right now?</h3>
+<p>During the Tokyo request, a short status line shows the current stage. Expand Activity to see which tool is running, retrying or finished. The status comes from public execution events, so a retry stays visible and a stopped run never reads “Answer ready”.</p>
+<p>For an investigation, I use two views. <b>Langfuse</b> shows how the agent produced an answer. The <b>PostgreSQL activity log</b> lets an administrator find who installed or ran a skill and which requests were denied. It stores identifiers and outcomes without copying chat messages or credentials into the log.</p>
 </section><section>
 <div class="part">03 / Feedback &amp; evaluation</div>
 <h2>What happens when a user flags a reply?</h2>
