@@ -1,0 +1,94 @@
+WEBVTT
+
+00:01.070 --> 00:03.080
+Building one AI agent is easy.
+
+00:06.080 --> 00:07.900
+But what happens when you need fifty?
+
+00:08.870 --> 00:12.610
+How many times will your teams
+rebuild the same infrastructure?
+
+00:13.050 --> 00:15.800
+Routing. Retries. Monitoring.
+
+00:16.190 --> 00:19.780
+I'm Oded Goldberg,
+and that's why I built Agent Harness.
+
+00:19.980 --> 00:23.880
+One shared platform to build,
+test, and run AI agents.
+
+00:24.280 --> 00:28.380
+In Studio, I simply describe
+what I want my agent to do.
+
+00:28.860 --> 00:31.010
+Agent Harness suggests the tools,
+
+00:31.030 --> 00:33.800
+skills, and connections it needs.
+
+00:34.270 --> 00:38.000
+Multiple agents can share
+the same tools and capabilities.
+
+00:38.470 --> 00:41.450
+Connect once. Reuse everywhere.
+
+00:41.860 --> 00:44.150
+But here’s where things get interesting.
+
+00:44.400 --> 00:47.350
+What if an agent gives you the right answer,
+
+00:47.560 --> 00:49.970
+but skips a required tool?
+
+00:50.350 --> 00:52.140
+Agent Harness catches that.
+
+00:52.420 --> 00:54.300
+Before it reaches production.
+
+00:54.730 --> 00:56.840
+Every execution tells a story.
+
+00:57.090 --> 01:00.670
+I can trace decisions, inspect tool calls,
+
+01:00.780 --> 01:02.420
+replay conversations,
+
+01:02.520 --> 01:04.880
+and monitor performance in real time.
+
+01:05.240 --> 01:07.120
+And when a model provider fails?
+
+01:07.650 --> 01:10.010
+The runtime automatically retries,
+
+01:10.120 --> 01:13.680
+switches providers,
+and keeps things running.
+
+01:14.050 --> 01:15.790
+And this is just the beginning.
+
+01:16.110 --> 01:18.930
+My next step is a lightweight SDK,
+
+01:19.250 --> 01:21.180
+bringing the same infrastructure
+
+01:21.300 --> 01:23.790
+directly into your applications.
+
+01:24.550 --> 01:26.150
+You build the intelligence.
+
+01:26.650 --> 01:29.720
+Agent Harness handles the infrastructure.
