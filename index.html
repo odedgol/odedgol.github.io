@@ -23,6 +23,15 @@ html[data-theme=light] #harness{--accent:#086457;--tint:#e3f5ef}
 #harness .part{color:var(--accent);margin-bottom:10px}
 .summary,.metrics{display:flex;gap:8px;flex-wrap:wrap}
 .summary{justify-content:space-between;margin:14px 0 24px}
+#harness .overview{position:relative;margin:0 0 24px;border-radius:14px;overflow:hidden;background:#08121d;border:1px solid var(--border)}
+#harness .overview video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+#harness .overview-play{position:absolute;inset:0;width:100%;border:0;padding:clamp(14px,3vw,26px);text-align:left;background:linear-gradient(transparent 58%,rgba(0,0,0,.57)),url('agent-harness/overview.jpg') center/cover}
+#harness .overview-play:not([hidden]){display:flex;align-items:flex-end}
+#harness .overview-play span{display:inline-flex;align-items:center;gap:10px;padding:0 18px;min-height:46px;border-radius:24px;color:#fff;background:rgba(10,17,20,.92);border:1px solid #ffffff50;font:600 15px system-ui,sans-serif}
+#harness .overview-play svg{fill:#83dbc6}
+#harness .overview-play time{color:#c4ced1;font:13px ui-monospace,monospace}
+#harness .overview-play:hover span,#harness .overview-play:focus-visible span{border-color:#83dbc6;background:#122c28}
+#harness .overview-play:focus-visible{outline:3px solid #83dbc6;outline-offset:-5px;border-radius:inherit}
 #harness details{background:var(--tile);border-radius:10px;padding:15px}
 #harness summary{cursor:pointer;font-weight:550}
 .visual{margin:25px 0;padding:clamp(14px,3vw,26px);border:1px solid var(--border);border-radius:14px;background:var(--tile)}
@@ -129,6 +138,15 @@ html[data-theme=light] #deploy-why dt:last-of-type{color:#924610}
 <section id="projects"><div class="section-title"><h2>Featured Projects</h2><span>Two selected projects</span></div><a class="project" href="#agent-harness"><img class="thumb harness-art" src="agent-harness.svg" width="175" height="96" alt=""><div><strong>Agent Harness</strong><p class="question">A self-service platform for building and running AI agents.</p><p class="desc">Teams share tools, test workflows and turn user feedback into regression tests. A shared runtime handles routing and recovery.</p><div class="stack">Python · PostgreSQL · Redis · MCP · React</div></div><span>→</span></a><a class="project" href="#category-insights-agent"><img class="thumb harness-art" src="category-insights-agent.svg" width="175" height="96" alt=""><div><strong>Category Insights Agent</strong><p class="question">Why did catalog quality drop in one market?</p><p class="desc">Investigate catalog changes in plain English. Python calculates the metrics. An LLM helps interpret free-form questions.</p><div class="stack">Python · LangGraph · DuckDB · ClickHouse · MCP</div></div><span>→</span></a></section>
 <section><div class="section-title"><h2>Technologies</h2></div><div class="chips"><span>Python</span><span>Java</span><span>Spring Boot</span><span>Kafka</span><span>OpenSearch</span><span>AWS</span><span>LangGraph</span><span>RAG</span><span>MCP</span><span>Docker</span><span>React</span><span>Observability</span></div></section><section id="posts"><div class="section-title"><h2>Posts</h2><span>Ideas for future writing</span></div><div class="post"><time>Draft idea</time><span>Why I care about AI evaluation</span><span>↗</span></div><div class="post"><time>Draft idea</time><span>Building agents that engineers can trust</span><span>↗</span></div><div class="post"><time>Draft idea</time><span>What large-scale backend engineering taught me</span><span>↗</span></div></section></main><main id="detail" class="detail"><a class="back" href="#home">← Back to home</a><div id="subtitle" class="eyebrow" hidden>Self-service AI agent platform</div><h1 id="detail-title"></h1><p id="detail-text"></p><article id="harness" hidden>
 <div class="summary"><span>Independent engineering project</span><span>Studio · Workspace · Runtime</span></div>
+<div class="overview">
+  <video id="harness-video" width="1280" height="720" playsinline preload="none" aria-label="Agent Harness overview by Oded Goldberg">
+    <track kind="captions" src="agent-harness/overview.en.vtt" srclang="en" label="English">
+  </video>
+  <button class="overview-play" type="button" aria-label="Play Agent Harness overview, 1 minute 30 seconds" aria-controls="harness-video">
+    <span><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1L13 8 1 15Z"/></svg>Play <time datetime="PT1M30S">1:30</time></span>
+  </button>
+</div>
+<p id="overview-error" hidden>Video unavailable. <a href="agent-harness/overview.mp4">Open the MP4 directly</a>.</p>
 <p>A team that knows its domain should be able to build an agent without writing a queue, a model gateway or an evaluation service. I built those pieces once and connected them to two interfaces. Teams design and operate agents in <b>Studio</b>. People use them in <b>Workspace</b>.</p>
 <nav aria-label="Agent Harness highlights" style="display:flex;flex-wrap:wrap;gap:6px 22px"><a href="#agent-harness-skills">Skills ↓</a><a href="#agent-harness-observability">Observability ↓</a><a href="#agent-harness-sandbox">Sandbox ↓</a><a href="#agent-harness-deployment">Deployment profiles ↓</a></nav><section>
 <div class="part">01 / Studio</div>
@@ -539,10 +557,25 @@ function deployment(i){
 document.querySelectorAll('[data-tier]').forEach(b=>b.onclick=()=>deployment(+b.dataset.tier));
 deployment(0);
 window.matchMedia('(max-width:560px)').addEventListener('change',()=>deployment(+document.querySelector('[data-tier][aria-pressed=true]').dataset.tier));
+const overviewVideo=document.getElementById('harness-video');
+const overviewPlay=document.querySelector('#harness .overview-play');
+const overviewError=document.getElementById('overview-error');
+overviewPlay.addEventListener('click',()=>{
+  overviewPlay.hidden=true;
+  overviewVideo.controls=true;
+  overviewVideo.src='agent-harness/overview.mp4';
+  overviewVideo.focus({preventScroll:true});
+  overviewVideo.play().catch(error=>{
+    if(error.name!=='AbortError') overviewError.hidden=false;
+  });
+});
+overviewVideo.addEventListener('error',()=>{overviewError.hidden=false});
+overviewVideo.addEventListener('playing',()=>{overviewError.hidden=true});
 function route(){
 if(location.hash==='#truthlens')history.replaceState(null,'','#agent-harness');
 const deployRoute=new Map([["#agent-harness-deployment","deployment"],["#agent-harness-skills","harness-skills"],["#agent-harness-observability","harness-observe"],["#agent-harness-sandbox","harness-permissions"]]).get(location.hash);const key=deployRoute?"agent-harness":location.hash.slice(1), d=Object.hasOwn(data,key)?data[key]:null;
 const selected=key==='agent-harness';
+if(!selected || deployRoute) overviewVideo.pause();
 document.getElementById('harness').hidden=!selected;
 const category=key==='category-insights-agent';
 document.getElementById('category-story').hidden=!category;
