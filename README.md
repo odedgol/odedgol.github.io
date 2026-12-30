@@ -1,8 +1,11 @@
-# Oded Goldberg — Personal Portfolio
+# Oded Goldberg — Portfolio
 
-A minimal personal portfolio inspired by the clarity of leerob.com, built with Next.js, TypeScript, Tailwind CSS, Motion, and Markdown.
+The public site is the static index.html in the repository root. Edit it on main together with the project SVGs and agent-harness/ images. Run `python3 -m http.server 8000` and open http://localhost:8000/ to check the public version.
 
-## Local development
+GitHub Pages serves gh-pages at the root. The main publishing job copies the static site while preserving previews. The Markdown app below is a separate preview of an earlier design. Its content differs from the current portfolio. Migrate both interactive case studies and verify the existing links before switching the public entry point.
+
+## Markdown preview
+
 ```bash
 npm install
 npm run dev
@@ -15,13 +18,5 @@ npm run dev
 
 Each Markdown file uses YAML front matter. Add a new project with a unique `slug`; static pages are generated during build.
 
-## Deployment and PR previews
 
-Both main and PR previews use GitHub Actions and the same `gh-pages` publishing branch. In repository **Settings → Pages**, select **Deploy from a branch**, branch **gh-pages**, folder **/ (root)**. The preview workflow publishes a PR at `https://odedgol.github.io/previews/pr-N/` without replacing the main homepage. Only same-repository PRs can publish previews; untrusted forks are not granted write access.
-
-The initial `gh-pages` branch is a copy of the old HTML site until the first main deployment. Preview folders are kept for review; cleanup can be added later.
-
-## Notes
-- Dark mode is the default; the theme toggle persists in the browser.
-- The portrait currently uses the public GitHub avatar. Replace it with a local black-and-white portrait before final publication.
-- No draft posts are published.
+Pull requests from this repository build the Markdown preview under /previews/pr-N/ on gh-pages. The preview is separate from the public homepage.
