@@ -1,0 +1,49 @@
+name: Publish main site on GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - '*.svg'
+      - 'agent-harness/**'
+      - .github/workflows/deploy.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish the current portfolio and preserve previews
+        run: |
+          set -euo pipefail
+          git fetch origin main gh-pages
+          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
+            echo "Skipping an outdated deployment"
+            exit 0
+          fi
+          test -s index.html
+          test -s agent-harness.svg
+          test -s category-insights-agent.svg
+          target="$RUNNER_TEMP/site"
+          git worktree add --detach "$target" origin/gh-pages
+          git archive HEAD -- index.html '*.svg' agent-harness/ | tar -x -C "$target"
+          cd "$target"
+          touch .nojekyll
+          git add -- index.html '*.svg' agent-harness/ .nojekyll
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Publish portfolio from $GITHUB_SHA"
+            git push origin HEAD:gh-pages
+          fi
